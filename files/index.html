@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Order delicious Filipino food online." />
+  <meta name="theme-color" content="#4A2C0A" />
+  <title>Loading...</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <!-- Open Graph (for link previews) -->
+  <meta property="og:title" content="Order Online" />
+  <meta property="og:description" content="Authentic Filipino home-cooked meals." />
+  <meta property="og:type" content="website" />
+</head>
+<body>
+
+<!-- ======================================================
+     HEADER
+     ====================================================== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <span class="logo-emoji">🍲</span>
+      <div class="logo-text">
+        <span class="logo-name" id="restaurant-name">Loading...</span>
+        <span class="logo-tagline" id="restaurant-tagline">Filipino Restaurant</span>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a href="./qr.html" style="font-size:0.8rem;color:var(--gold);font-weight:600;padding:8px 12px;background:rgba(232,168,56,0.15);border-radius:6px;">QR Code</a>
+      <button class="btn-cart" onclick="openOrderModal()">
+        <span class="cart-icon">🛒</span>
+        <span>Order</span>
+        <span class="cart-badge hidden" id="cart-badge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ======================================================
+     HERO
+     ====================================================== -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-emoji">🍲</span>
+    <h1>Order <em>Fresh</em><br>Homemade Food</h1>
+    <p id="restaurant-description">Authentic Filipino home-cooked meals served with love.</p>
+    <div class="hero-meta">
+      <span class="hero-badge" id="hero-open-hours">🕐 Open Daily</span>
+      <span class="hero-badge" id="hero-address">📍 Philippines</span>
+      <span class="hero-badge">📲 Order via Messenger</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     CATEGORY NAV
+     ====================================================== -->
+<nav class="category-nav" aria-label="Menu categories">
+  <div class="category-nav-inner" id="category-nav-inner">
+    <!-- Populated by JS -->
+  </div>
+</nav>
+
+<!-- ======================================================
+     MAIN CONTENT
+     ====================================================== -->
+<main class="main-content">
+
+  <!-- Menu Column -->
+  <div class="menu-column">
+    <div id="menu-sections">
+      <!-- Populated by JS -->
+      <div style="padding:40px;text-align:center;color:var(--text-soft);">
+        <div style="font-size:2rem;margin-bottom:12px;">⏳</div>
+        <p>Loading menu...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Cart Sidebar -->
+  <aside class="cart-panel" aria-label="Your order">
+    <div class="cart-panel-header">
+      <h3>🛒 Your Order</h3>
+      <span class="cart-count-text" id="cart-count-text">0 items</span>
+    </div>
+    <div class="cart-items-list" id="cart-items-list">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your order is empty.<br>Add items from the menu!</p>
+      </div>
+    </div>
+    <div class="cart-panel-footer">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">₱0</span>
+      </div>
+      <div class="cart-total-row" id="delivery-fee-row" style="display:none;">
+        <span>Delivery Fee</span>
+        <span id="cart-delivery-fee">₱50</span>
+      </div>
+      <div class="cart-total-row grand">
+        <span>Total</span>
+        <span id="cart-total">₱0</span>
+      </div>
+      <button class="btn-checkout" id="btn-checkout-desktop" onclick="openOrderModal()" disabled>
+        📲 Place Order via Messenger
+      </button>
+      <button class="btn-clear-cart" onclick="clearCart()">Clear order</button>
+    </div>
+  </aside>
+
+</main>
+
+<!-- ======================================================
+     MOBILE CART BAR (sticky bottom)
+     ====================================================== -->
+<div class="cart-bar-mobile" id="cart-bar-mobile">
+  <div class="cart-bar-info">
+    <span class="cart-bar-count" id="cart-bar-count">0 items</span>
+    <span class="cart-bar-total" id="cart-bar-total">₱0</span>
+  </div>
+  <button class="btn-cart-bar" onclick="openOrderModal()">
+    📲 Place Order
+  </button>
+</div>
+
+<!-- ======================================================
+     ORDER MODAL
+     ====================================================== -->
+<div class="modal-overlay" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="order-modal-title">📋 Review & Order</h2>
+      <button class="btn-close" onclick="closeModal('order-modal')" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Order Review -->
+      <div id="modal-order-review"></div>
+
+      <!-- Customer Details -->
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--brown);margin-bottom:16px;">👤 Your Details</h3>
+
+      <div class="form-group">
+        <label class="form-label" for="customer-name">Full Name <span class="required">*</span></label>
+        <input type="text" id="customer-name" class="form-input" placeholder="Juan Dela Cruz" autocomplete="name" />
+        <div class="form-error" id="customer-name-error"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="customer-phone">Mobile Number <span class="required">*</span></label>
+        <input type="tel" id="customer-phone" class="form-input" placeholder="09123456789" autocomplete="tel" />
+        <div class="form-error" id="customer-phone-error"></div>
+        <div class="form-hint">Enter your PH mobile number</div>
+      </div>
+
+      <!-- Order Type -->
+      <div class="form-group">
+        <label class="form-label">Order Type <span class="required">*</span></label>
+        <div class="radio-group">
+          <div class="radio-option selected" data-type="Delivery" onclick="selectOrderType(this)">
+            <div class="radio-dot"></div>
+            <div class="radio-label">
+              🛵 Delivery
+              <small>+₱50 delivery fee</small>
+            </div>
+          </div>
+          <div class="radio-option" data-type="Pickup" onclick="selectOrderType(this)">
+            <div class="radio-dot"></div>
+            <div class="radio-label">
+              🏠 Pickup
+              <small>Pick up at the store</small>
+            </div>
+          </div>
+          <div class="radio-option" data-type="Dine-in" onclick="selectOrderType(this)">
+            <div class="radio-dot"></div>
+            <div class="radio-label">
+              🍽️ Dine-in
+              <small>Table service</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Address (shown only for Delivery) -->
+      <div class="form-group" id="address-group">
+        <label class="form-label" for="customer-address">Delivery Address <span class="required">*</span></label>
+        <textarea id="customer-address" class="form-textarea" placeholder="House/Unit No., Street, Barangay, City" autocomplete="street-address"></textarea>
+        <div class="form-error" id="customer-address-error"></div>
+      </div>
+
+      <!-- Total with delivery -->
+      <div style="background:var(--cream-dark);border-radius:8px;padding:12px 16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div id="delivery-fee-row-modal" style="font-size:0.82rem;color:var(--text-soft);margin-bottom:2px;display:flex;justify-content:space-between;gap:20px;">
+            <span>Delivery fee:</span><span id="modal-delivery-fee">₱50</span>
+          </div>
+        </div>
+        <div style="font-size:1.1rem;font-weight:700;color:var(--brown);">
+          Total: <span id="review-total-with-delivery">₱0</span>
+        </div>
+      </div>
+
+      <!-- Payment Method -->
+      <div class="form-group">
+        <label class="form-label">Payment Method <span class="required">*</span></label>
+        <div class="checkbox-group">
+          <div class="checkbox-option payment-option" data-payment="GCash">
+            <div class="checkmark"></div>
+            <span style="font-size:0.88rem;font-weight:500;">💙 GCash</span>
+          </div>
+          <div class="checkbox-option payment-option" data-payment="PayMaya">
+            <div class="checkmark"></div>
+            <span style="font-size:0.88rem;font-weight:500;">💚 PayMaya</span>
+          </div>
+          <div class="checkbox-option payment-option" data-payment="Cash on Delivery">
+            <div class="checkmark"></div>
+            <span style="font-size:0.88rem;font-weight:500;">💵 Cash on Delivery</span>
+          </div>
+          <div class="checkbox-option payment-option" data-payment="Cashier">
+            <div class="checkmark"></div>
+            <span style="font-size:0.88rem;font-weight:500;">🏪 Cashier</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Notes -->
+      <div class="form-group">
+        <label class="form-label" for="customer-notes">Special Instructions</label>
+        <textarea id="customer-notes" class="form-textarea" placeholder="Allergies, special requests, spice level, etc." style="min-height:60px;"></textarea>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn-messenger" onclick="placeOrder()">
+        <span class="messenger-icon">💬</span>
+        Send Order via Messenger
+      </button>
+      <button class="btn-back" onclick="closeModal('order-modal')">← Back to Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     CONFIRMATION MODAL
+     ====================================================== -->
+<div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>✅ Almost Done!</h2>
+      <button class="btn-close" onclick="closeModal('confirm-modal')" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div style="text-align:center;padding:16px 0 24px;">
+        <div style="font-size:3rem;margin-bottom:12px;">💬</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown);margin-bottom:8px;">Your order is ready to send!</h3>
+        <p style="color:var(--text-soft);font-size:0.88rem;">Click the button below to open Messenger.<br>Your order message is pre-filled — just hit send!</p>
+      </div>
+
+      <!-- Order Preview -->
+      <div style="background:var(--white);border:1.5px solid var(--cream-dark);border-radius:var(--radius-sm);padding:16px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h4 style="font-size:0.82rem;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.06em;">Order Preview</h4>
+          <button onclick="copyOrderText()" style="font-size:0.75rem;background:var(--cream-dark);color:var(--text-mid);padding:4px 10px;border-radius:4px;font-weight:600;">📋 Copy</button>
+        </div>
+        <pre id="order-message-preview" style="font-family:'DM Sans',sans-serif;font-size:0.8rem;color:var(--text);white-space:pre-wrap;word-break:break-word;line-height:1.7;"></pre>
+      </div>
+
+      <div style="background:rgba(196,98,45,0.07);border:1.5px solid rgba(196,98,45,0.2);border-radius:var(--radius-sm);padding:14px;font-size:0.82rem;color:var(--text-mid);">
+        <strong>💡 How it works:</strong><br>
+        1. Click "Open Messenger" below<br>
+        2. The order message is pre-filled<br>
+        3. Press Send — wait for confirmation!
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <a id="btn-open-messenger" href="#" target="_blank" class="btn-messenger" onclick="setTimeout(orderSent, 1000)">
+        <span class="messenger-icon">💬</span>
+        Open Messenger & Send Order
+      </a>
+      <button class="btn-messenger-secondary" onclick="copyOrderText()">
+        📋 Copy Order Text Instead
+      </button>
+      <button class="btn-back" onclick="closeModal('confirm-modal')">← Edit Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     FOOTER
+     ====================================================== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-name" id="footer-name" style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--cream);display:block;margin-bottom:6px;">Kusina</span>
+      <p id="footer-tagline">Lutong Bahay, Pampamilyang Pagmamahal</p>
+    </div>
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p id="footer-address">📍 Philippines</p>
+      <p id="footer-phone">📱 09123456789</p>
+    </div>
+    <div class="footer-section">
+      <h4>Hours</h4>
+      <p id="footer-hours">Mon–Sun: 7AM – 9PM</p>
+    </div>
+    <div class="footer-section">
+      <h4>Order & Pay</h4>
+      <p>📲 via Facebook Messenger</p>
+      <p>💙 GCash · 💚 PayMaya</p>
+      <p>💵 Cash on Delivery</p>
+      <a href="./qr.html" style="color:var(--gold);font-weight:600;">🔲 QR Code Menu</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="footer-year"></span> <span id="footer-name-2"></span>. All rights reserved. Built with ❤️ for Filipino small businesses.</p>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ======================================================
+     SCRIPTS
+     ====================================================== -->
+<script src="./js/app.js"></script>
+<script>
+  // Inline helpers used in HTML onclick attrs
+
+  function selectOrderType(btn) {
+    document.querySelectorAll('.radio-option[data-type]').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const type = btn.dataset.type;
+    const addressGroup = document.getElementById('address-group');
+    if (addressGroup) addressGroup.style.display = type === 'Delivery' ? 'block' : 'none';
+
+    const deliveryRow = document.getElementById('delivery-fee-row-modal');
+    if (deliveryRow) deliveryRow.style.display = type === 'Delivery' ? 'flex' : 'none';
+
+    // Update total
+    if (App.menuData) {
+      const r = App.menuData.restaurant;
+      const subtotal = getSubtotal();
+      const total = type === 'Delivery' ? subtotal + r.delivery_fee : subtotal;
+      const totalEl = document.getElementById('review-total-with-delivery');
+      if (totalEl) totalEl.textContent = `${r.currency}${total}`;
+    }
+  }
+
+  // Override placeOrder to read selected radio-option
+  const _originalPlaceOrder = placeOrder;
+  window.placeOrder = function() {
+    // Patch getOrderType for validation
+    window._selectedOrderType = document.querySelector('.radio-option.selected[data-type]')?.dataset.type || 'Delivery';
+    _originalPlaceOrder();
+  };
+
+  // Override validateOrderForm to use selected order type
+  const _originalValidate = validateOrderForm;
+  window.validateOrderForm = function() {
+    window._selectedOrderType = document.querySelector('.radio-option.selected[data-type]')?.dataset.type || 'Delivery';
+    return _originalValidate();
+  };
+
+  // Override generateOrderMessage to use selected order type & payment
+  window.generateOrderMessage = function() {
+    const r = App.menuData.restaurant;
+    const currency = r.currency;
+    const name = document.getElementById('customer-name')?.value.trim() || '';
+    const phone = document.getElementById('customer-phone')?.value.trim() || '';
+    const address = document.getElementById('customer-address')?.value.trim() || '';
+    const notes = document.getElementById('customer-notes')?.value.trim() || '';
+    const orderType = document.querySelector('.radio-option.selected[data-type]')?.dataset.type || 'Delivery';
+    const paymentMethods = [...document.querySelectorAll('.payment-option.selected')]
+      .map(el => el.dataset.payment).join(' / ') || 'To be confirmed';
+
+    const subtotal = getSubtotal();
+    const isDelivery = orderType === 'Delivery';
+    const total = isDelivery ? subtotal + r.delivery_fee : subtotal;
+
+    let msg = `Hello! I would like to place an order. 🍽️\n\n`;
+    msg += `📋 ITEMS:\n`;
+    App.cart.forEach(c => {
+      msg += `• ${c.qty}x ${c.item.name} — ${currency}${c.item.price * c.qty}\n`;
+    });
+    msg += `\n💰 Subtotal: ${currency}${subtotal}`;
+    if (isDelivery) msg += `\n🛵 Delivery Fee: ${currency}${r.delivery_fee}`;
+    msg += `\n💵 TOTAL: ${currency}${total}\n`;
+    msg += `\n👤 Name: ${name}`;
+    msg += `\n📱 Phone: ${phone}`;
+    if (isDelivery && address) msg += `\n📍 Address: ${address}`;
+    msg += `\n🚀 Order Type: ${orderType}`;
+    msg += `\n💳 Payment: ${paymentMethods}`;
+    if (notes) msg += `\n📝 Notes: ${notes}`;
+    msg += `\n\nPlease confirm my order. Salamat! 🙏`;
+    return msg;
+  };
+
+  // Footer year
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // Payment options toggle
+  document.addEventListener('click', (e) => {
+    const opt = e.target.closest('.payment-option');
+    if (opt) {
+      opt.classList.toggle('selected');
+      const checkmark = opt.querySelector('.checkmark');
+      if (checkmark) checkmark.textContent = opt.classList.contains('selected') ? '✓' : '';
+    }
+  });
+</script>
+</body>
+</html>

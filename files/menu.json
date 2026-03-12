@@ -1,0 +1,308 @@
+{
+  "restaurant": {
+    "name": "Kusina ni Aling Rosa",
+    "tagline": "Lutong Bahay, Pampamilyang Pagmamahal",
+    "description": "Authentic Filipino home-cooked meals served with love.",
+    "phone": "09123456789",
+    "address": "123 Rizal Street, Cadiz City, Negros Occidental",
+    "facebook_page_id": "YOUR_PAGE_ID_HERE",
+    "messenger_username": "YOUR_PAGE_USERNAME",
+    "logo_emoji": "🍲",
+    "currency": "₱",
+    "delivery_fee": 50,
+    "min_order": 100,
+    "open_hours": "Mon–Sun: 7:00 AM – 9:00 PM",
+    "gcash_number": "09123456789",
+    "paymaya_number": "09123456789"
+  },
+  "categories": [
+    {
+      "id": "rice-meals",
+      "name": "Rice Meals",
+      "emoji": "🍚",
+      "description": "Sarap na ulam kasama ang kanin"
+    },
+    {
+      "id": "silog",
+      "name": "Silog",
+      "emoji": "🍳",
+      "description": "Sinangag, itlog, at masarap na ulam"
+    },
+    {
+      "id": "merienda",
+      "name": "Merienda",
+      "emoji": "🫓",
+      "description": "Light bites and snacks"
+    },
+    {
+      "id": "soups",
+      "name": "Soups & Nilaga",
+      "emoji": "🥣",
+      "description": "Mainit na sabaw para sa puso"
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "emoji": "🥤",
+      "description": "Cold and hot beverages"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "emoji": "🍮",
+      "description": "Matamis na pangwakas"
+    }
+  ],
+  "items": [
+    {
+      "id": "rm-001",
+      "category": "rice-meals",
+      "name": "Adobo sa Gata",
+      "description": "Tender pork adobo cooked in creamy coconut milk",
+      "price": 85,
+      "emoji": "🍖",
+      "available": true,
+      "bestseller": true
+    },
+    {
+      "id": "rm-002",
+      "category": "rice-meals",
+      "name": "Pinakbet",
+      "description": "Mixed vegetables with bagoon and pork",
+      "price": 75,
+      "emoji": "🥦",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "rm-003",
+      "category": "rice-meals",
+      "name": "Lechon Kawali",
+      "description": "Crispy deep-fried pork belly, liver sauce on the side",
+      "price": 120,
+      "emoji": "🥩",
+      "available": true,
+      "bestseller": true
+    },
+    {
+      "id": "rm-004",
+      "category": "rice-meals",
+      "name": "Bistek Tagalog",
+      "description": "Tender beef slices in citrus soy sauce with onion rings",
+      "price": 110,
+      "emoji": "🥩",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "rm-005",
+      "category": "rice-meals",
+      "name": "Laing",
+      "description": "Taro leaves in spicy coconut milk with pork",
+      "price": 75,
+      "emoji": "🌿",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "si-001",
+      "category": "silog",
+      "name": "Tapsilog",
+      "description": "Beef tapa, sinangag, at itlog",
+      "price": 95,
+      "emoji": "🍳",
+      "available": true,
+      "bestseller": true
+    },
+    {
+      "id": "si-002",
+      "category": "silog",
+      "name": "Longsilog",
+      "description": "Longganisa, sinangag, at itlog",
+      "price": 85,
+      "emoji": "🌭",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "si-003",
+      "category": "silog",
+      "name": "Bangsilog",
+      "description": "Bangus, sinangag, at itlog",
+      "price": 90,
+      "emoji": "🐟",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "si-004",
+      "category": "silog",
+      "name": "Tocilog",
+      "description": "Sweet tocino, sinangag, at itlog",
+      "price": 85,
+      "emoji": "🥓",
+      "available": true,
+      "bestseller": true
+    },
+    {
+      "id": "me-001",
+      "category": "merienda",
+      "name": "Pandesal",
+      "description": "Soft classic Filipino bread roll (per piece)",
+      "price": 10,
+      "emoji": "🫓",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "me-002",
+      "category": "merienda",
+      "name": "Champorado",
+      "description": "Sweet chocolate rice porridge",
+      "price": 55,
+      "emoji": "🍫",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "me-003",
+      "category": "merienda",
+      "name": "Lugaw",
+      "description": "Filipino rice congee with toasted garlic and onion",
+      "price": 45,
+      "emoji": "🍜",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "me-004",
+      "category": "merienda",
+      "name": "Puto Cheese",
+      "description": "Steamed rice cake topped with cheese (4 pcs)",
+      "price": 50,
+      "emoji": "🧀",
+      "available": true,
+      "bestseller": true
+    },
+    {
+      "id": "so-001",
+      "category": "soups",
+      "name": "Bulalo",
+      "description": "Beef shank and bone marrow soup with vegetables",
+      "price": 180,
+      "emoji": "🦴",
+      "available": true,
+      "bestseller": true
+    },
+    {
+      "id": "so-002",
+      "category": "soups",
+      "name": "Sinigang na Baboy",
+      "description": "Sour tamarind soup with pork and vegetables",
+      "price": 120,
+      "emoji": "🍲",
+      "available": true,
+      "bestseller": true
+    },
+    {
+      "id": "so-003",
+      "category": "soups",
+      "name": "Nilaga",
+      "description": "Beef and vegetable soup, simple and comforting",
+      "price": 110,
+      "emoji": "🥕",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "dr-001",
+      "category": "drinks",
+      "name": "Calamansi Juice",
+      "description": "Fresh squeezed calamansi, sweet or plain",
+      "price": 40,
+      "emoji": "🍋",
+      "available": true,
+      "bestseller": true
+    },
+    {
+      "id": "dr-002",
+      "category": "drinks",
+      "name": "Sago't Gulaman",
+      "description": "Brown sugar drink with sago pearls and gelatin",
+      "price": 35,
+      "emoji": "🧋",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "dr-003",
+      "category": "drinks",
+      "name": "Bottled Water",
+      "description": "500ml mineral water",
+      "price": 20,
+      "emoji": "💧",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "dr-004",
+      "category": "drinks",
+      "name": "Softdrink",
+      "description": "Coke, Sprite, or Royal (can)",
+      "price": 30,
+      "emoji": "🥤",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "dr-005",
+      "category": "drinks",
+      "name": "Kapeng Barako",
+      "description": "Strong Batangas coffee, hot",
+      "price": 45,
+      "emoji": "☕",
+      "available": true,
+      "bestseller": true
+    },
+    {
+      "id": "de-001",
+      "category": "desserts",
+      "name": "Halo-Halo",
+      "description": "Mixed fruits, beans, leche flan, and ube ice cream",
+      "price": 85,
+      "emoji": "🍨",
+      "available": true,
+      "bestseller": true
+    },
+    {
+      "id": "de-002",
+      "category": "desserts",
+      "name": "Leche Flan",
+      "description": "Classic Filipino caramel custard",
+      "price": 60,
+      "emoji": "🍮",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "de-003",
+      "category": "desserts",
+      "name": "Bibingka",
+      "description": "Rice cake with coconut cream and salted egg",
+      "price": 65,
+      "emoji": "🎋",
+      "available": true,
+      "bestseller": false
+    },
+    {
+      "id": "de-004",
+      "category": "desserts",
+      "name": "Biko",
+      "description": "Sticky rice cake with coconut caramel topping",
+      "price": 55,
+      "emoji": "🍯",
+      "available": true,
+      "bestseller": false
+    }
+  ]
+}

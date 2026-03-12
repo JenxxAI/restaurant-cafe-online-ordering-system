@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Menu</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔲</text></svg>" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <!-- QR code library (free, no CDN sign up needed) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<div class="qr-page-wrapper">
+  <div class="qr-card">
+    <span class="logo-emoji" id="qr-logo-emoji">🍲</span>
+    <h1 id="qr-restaurant-name">Kusina</h1>
+    <p class="tagline" id="qr-tagline">Scan to view menu & order</p>
+
+    <!-- QR Code -->
+    <div id="qr-code-container"></div>
+
+    <div class="qr-url-display" id="qr-url-display">
+      Loading...
+    </div>
+
+    <div class="qr-instructions">
+      <h4>📱 How to Order</h4>
+      <ol>
+        <li>Scan the QR code with your phone camera</li>
+        <li>Browse the menu and add items</li>
+        <li>Fill in your details and tap "Place Order"</li>
+        <li>A Messenger window will open — just hit Send!</li>
+        <li>Wait for confirmation from our staff 😊</li>
+      </ol>
+    </div>
+
+    <button class="btn-download-qr" onclick="downloadQR()">⬇️ Download QR Code (PNG)</button>
+    <button class="btn-print-qr" onclick="window.print()">🖨️ Print QR Code</button>
+
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--cream-dark);">
+      <a href="./" style="font-size:0.85rem;color:var(--clay);font-weight:600;">← Back to Menu</a>
+    </div>
+  </div>
+</div>
+
+<!-- Print styles specific to this page -->
+<style>
+  @media print {
+    body { background: white; }
+    .qr-page-wrapper { min-height: unset; padding: 0; }
+    .qr-card { box-shadow: none; border: 2px solid #ccc; max-width: 320px; margin: 0 auto; }
+    .btn-download-qr, .btn-print-qr, a[href="./"] { display: none; }
+  }
+</style>
+
+<script>
+  let qrInstance = null;
+  let menuData = null;
+
+  async function init() {
+    try {
+      const res = await fetch('./data/menu.json');
+      menuData = await res.json();
+      const r = menuData.restaurant;
+
+      document.title = `QR Code – ${r.name}`;
+      document.getElementById('qr-logo-emoji').textContent = r.logo_emoji;
+      document.getElementById('qr-restaurant-name').textContent = r.name;
+      document.getElementById('qr-tagline').textContent = 'Scan to view menu & order • ' + r.tagline;
+
+      // The QR points to the current website
+      const menuUrl = generateMenuUrl(r);
+      document.getElementById('qr-url-display').textContent = menuUrl;
+
+      // Generate QR
+      generateQRCode(menuUrl, r.name);
+
+    } catch (err) {
+      console.error('Failed to load menu data:', err);
+      document.getElementById('qr-url-display').textContent = window.location.origin;
+      generateQRCode(window.location.origin, 'Restaurant');
+    }
+  }
+
+  function generateMenuUrl(restaurant) {
+    // Use the current origin (works perfectly on Vercel)
+    const base = window.location.origin + window.location.pathname.replace('qr.html', '');
+    return base.endsWith('/') ? base : base + '/';
+  }
+
+  function generateQRCode(url, restaurantName) {
+    const container = document.getElementById('qr-code-container');
+    container.innerHTML = '';
+
+    qrInstance = new QRCode(container, {
+      text: url,
+      width: 220,
+      height: 220,
+      colorDark: '#4A2C0A',
+      colorLight: '#FDF6EC',
+      correctLevel: QRCode.CorrectLevel.H, // High error correction
+    });
+  }
+
+  function downloadQR() {
+    // Wait a tick for QR to render
+    setTimeout(() => {
+      const canvas = document.querySelector('#qr-code-container canvas');
+      if (!canvas) {
+        // Try img fallback
+        const img = document.querySelector('#qr-code-container img');
+        if (img) {
+          const a = document.createElement('a');
+          a.href = img.src;
+          a.download = 'menu-qr-code.png';
+          a.click();
+          return;
+        }
+        alert('QR code not ready yet. Please wait a moment and try again.');
+        return;
+      }
+
+      // Add restaurant name as a label on the canvas
+      const labelCanvas = document.createElement('canvas');
+      const padding = 20;
+      const labelHeight = 50;
+      labelCanvas.width = canvas.width + padding * 2;
+      labelCanvas.height = canvas.height + padding * 2 + labelHeight;
+      const ctx = labelCanvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#FDF6EC';
+      ctx.fillRect(0, 0, labelCanvas.width, labelCanvas.height);
+
+      // QR code
+      ctx.drawImage(canvas, padding, padding);
+
+      // Restaurant name label
+      ctx.fillStyle = '#4A2C0A';
+      ctx.font = 'bold 18px serif';
+      ctx.textAlign = 'center';
+      const name = menuData?.restaurant?.name || 'Scan to Order';
+      ctx.fillText(name, labelCanvas.width / 2, canvas.height + padding + 32);
+
+      // Sub-label
+      ctx.fillStyle = '#9C7A5A';
+      ctx.font = '13px sans-serif';
+      ctx.fillText('Scan to view menu & order', labelCanvas.width / 2, canvas.height + padding + 50);
+
+      const link = document.createElement('a');
+      link.download = 'menu-qr-code.png';
+      link.href = labelCanvas.toDataURL('image/png');
+      link.click();
+    }, 300);
+  }
+
+  init();
+</script>
+</body>
+</html>
